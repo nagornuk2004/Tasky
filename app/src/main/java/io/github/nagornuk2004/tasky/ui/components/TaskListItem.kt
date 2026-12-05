@@ -20,7 +20,6 @@ import java.util.UUID
 @Composable
 fun TaskListItem(task: Task, markTaskAsDone: (UUID) -> Unit, modifyTask: (Task) -> Unit) {
     ListItem(
-        headlineContent = { Text(task.name) },
         overlineContent = {
             SpacedRow(task.tag, task.priority.toString())
         },
@@ -35,7 +34,9 @@ fun TaskListItem(task: Task, markTaskAsDone: (UUID) -> Unit, modifyTask: (Task) 
             }
         },
         modifier = Modifier.clickable { modifyTask(task) }
-    )
+    ) {
+        Text(task.name)
+    }
 }
 
 @Composable

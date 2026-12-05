@@ -4,7 +4,6 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,7 +11,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,7 +40,6 @@ import io.github.nagornuk2004.tasky.ui.components.FilterOption
 import io.github.nagornuk2004.tasky.ui.components.TaskListItem
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TasksScreen(
     tasksViewModel: TasksViewModel,
@@ -124,7 +121,7 @@ fun TasksScreen(
                     TaskListItem(
                         task = task,
                         markTaskAsDone = {
-                            tasksViewModel.deleteTask(task.id, {
+                            tasksViewModel.deleteTask(task.id) {
                                 scope.launch {
                                     snackbarHostState.currentSnackbarData?.dismiss()
                                     val result = snackbarHostState
@@ -143,7 +140,7 @@ fun TasksScreen(
                                         }
                                     }
                                 }
-                            })
+                            }
                         },
                         modifyTask = { navigateToForm(task) }
                     )
@@ -153,7 +150,9 @@ fun TasksScreen(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
-                modifier = Modifier.padding(innerPadding).fillMaxSize()
+                modifier = Modifier
+                    .padding(innerPadding)
+                    .fillMaxSize()
             ) {
                 Text("No tasks", fontWeight = FontWeight.Bold, modifier = Modifier.padding(4.dp))
                 Text("Press '+' button to create a new task")
