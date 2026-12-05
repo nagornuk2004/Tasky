@@ -7,7 +7,9 @@ plugins {
 android {
     namespace = "io.github.nagornuk2004.tasky"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
@@ -37,6 +39,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.gson)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

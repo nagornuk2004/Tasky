@@ -15,7 +15,7 @@ import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -44,7 +44,6 @@ import java.time.format.DateTimeFormatter
 private const val DATE_PATTERN = "d MMM"
 private val PAD = 10.dp
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTasks: () -> Unit) {
     val nameState = rememberTextFieldState(selectedTask?.name.orEmpty())
