@@ -12,25 +12,38 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import io.github.nagornuk2004.tasky.R
 import io.github.nagornuk2004.tasky.data.model.Task
 import java.time.format.DateTimeFormatter
 import java.util.UUID
 
+private val dueFormatter = DateTimeFormatter.ofPattern("d MMM")
+
 @Composable
 fun TaskListItem(task: Task, markTaskAsDone: (UUID) -> Unit, modifyTask: (Task) -> Unit) {
+    val priority = task.priority
+    val due = task.due
+    val priorityLabel = if (priority == null) null else stringResource(priority.labelRes)
+    val dueLabel = if (due == null) {
+        null
+    } else {
+        stringResource(R.string.task_due, due.format(dueFormatter))
+    }
+
     ListItem(
         overlineContent = {
-            SpacedRow(task.tag, task.priority.toString())
+            SpacedRow(task.tag, priorityLabel)
         },
         supportingContent = {
-            SpacedRow(
-                task.description,
-                task.due?.let { "Due: ${it.format(DateTimeFormatter.ofPattern("d MMM"))}" })
+            SpacedRow(task.description, dueLabel)
         },
         trailingContent = {
             IconButton(onClick = { markTaskAsDone(task.id) }) {
-                Icon(painterResource(R.drawable.ic_check), contentDescription = "Mark task as done")
+                Icon(
+                    painterResource(R.drawable.ic_check),
+                    contentDescription = stringResource(R.string.task_mark_done)
+                )
             }
         },
         modifier = Modifier.clickable { modifyTask(task) }

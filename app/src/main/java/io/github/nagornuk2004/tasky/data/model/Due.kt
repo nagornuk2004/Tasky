@@ -1,11 +1,13 @@
 package io.github.nagornuk2004.tasky.data.model
 
+import androidx.annotation.StringRes
+import io.github.nagornuk2004.tasky.R
 import java.time.LocalDate
 import java.time.LocalDateTime
 
-enum class Due(val label: String) {
-    TODAY("Today"),
-    TOMORROW("Tomorrow");
+enum class Due(@StringRes val labelRes: Int) {
+    TODAY(R.string.due_today),
+    TOMORROW(R.string.due_tomorrow);
 
     companion object {
         fun getTime(dueTime: Due): LocalDateTime {
@@ -13,9 +15,6 @@ enum class Due(val label: String) {
                 TODAY -> LocalDate.now().atStartOfDay()
                 TOMORROW -> LocalDate.now().atStartOfDay().plusDays(1)
             }
-        }
-        fun fromString(label: String): Due {
-            return Due.entries.first { it.label == label }
         }
     }
 }

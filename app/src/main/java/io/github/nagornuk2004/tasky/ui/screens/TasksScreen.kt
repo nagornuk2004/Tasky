@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.nagornuk2004.tasky.R
@@ -49,8 +50,10 @@ fun TasksScreen(
     val searchFieldState = rememberTextFieldState("")
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    var priorityFilter by remember { mutableStateOf<String?>(null) }
-    var dueFilter by remember { mutableStateOf<String?>(null) }
+    val completedMessage = stringResource(R.string.tasks_marked_completed)
+    val undoLabel = stringResource(R.string.action_undo)
+    var priorityFilter by remember { mutableStateOf<Priority?>(null) }
+    var dueFilter by remember { mutableStateOf<Due?>(null) }
     Scaffold(
         snackbarHost = {
             SnackbarHost(hostState = snackbarHostState)
@@ -61,7 +64,7 @@ fun TasksScreen(
                     title = {
                         TextField(
                             state = searchFieldState,
-                            label = { Text("Search") },
+                            label = { Text(stringResource(R.string.tasks_search_label)) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(end = 16.dp)
@@ -71,7 +74,7 @@ fun TasksScreen(
                         IconButton(onClick = navigateToPreferences) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_settings),
-                                contentDescription = "Preferences"
+                                contentDescription = stringResource(R.string.preferences_title)
                             )
                         }
                     }
@@ -82,23 +85,28 @@ fun TasksScreen(
                         .padding(start = 6.dp, end = 6.dp)
                 ) {
                     FilterOption(
-                        "Priority",
-                        Priority.entries.map { it.label },
-                        priorityFilter,
-                        onSelected = { priorityFilter = it }
+                        labelRes = R.string.tasks_filter_priority,
+                        options = Priority.entries,
+                        selected = priorityFilter,
+                        onSelected = { priorityFilter = it },
+                        optionLabelRes = { it.labelRes }
                     )
                     FilterOption(
-                        "Due",
-                        Due.entries.map { it.label },
-                        dueFilter,
-                        onSelected = { dueFilter = it }
+                        labelRes = R.string.tasks_filter_due,
+                        options = Due.entries,
+                        selected = dueFilter,
+                        onSelected = { dueFilter = it },
+                        optionLabelRes = { it.labelRes }
                     )
                 }
             }
         },
         floatingActionButton = {
             FloatingActionButton({ navigateToForm(null) }) {
-                Icon(painterResource(R.drawable.ic_create_item), "Create Task")
+                Icon(
+                    painterResource(R.drawable.ic_create_item),
+                    contentDescription = stringResource(R.string.tasks_create)
+                )
             }
         }
     ) { innerPadding ->
@@ -107,12 +115,8 @@ fun TasksScreen(
                     it.description.contains(searchFieldState.text, ignoreCase = true)
         }
         val filteredTasks = searchedTasks.filter {
-            (priorityFilter == null || it.priority?.label == priorityFilter) &&
-                    (dueFilter == null || it.due?.atStartOfDay() == Due.getTime(
-                        Due.fromString(
-                            dueFilter!!
-                        )
-                    ))
+            (priorityFilter == null || it.priority == priorityFilter) &&
+                    (dueFilter == null || it.due?.atStartOfDay() == Due.getTime(dueFilter!!))
         }
         if (tasksViewModel.tasks.isNotEmpty())
             LazyColumn(modifier = Modifier.padding(innerPadding)) {
@@ -126,8 +130,8 @@ fun TasksScreen(
                                     snackbarHostState.currentSnackbarData?.dismiss()
                                     val result = snackbarHostState
                                         .showSnackbar(
-                                            message = "Task marked as completed.",
-                                            actionLabel = "Undo",
+                                            message = completedMessage,
+                                            actionLabel = undoLabel,
                                             duration = SnackbarDuration.Short
                                         )
                                     when (result) {
@@ -154,8 +158,12 @@ fun TasksScreen(
                     .padding(innerPadding)
                     .fillMaxSize()
             ) {
-                Text("No tasks", fontWeight = FontWeight.Bold, modifier = Modifier.padding(4.dp))
-                Text("Press '+' button to create a new task")
+                Text(
+                    text = stringResource(R.string.tasks_empty_title),
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(4.dp)
+                )
+                Text(stringResource(R.string.tasks_empty_hint))
             }
     }
 }

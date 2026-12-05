@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.nagornuk2004.tasky.R
 import io.github.nagornuk2004.tasky.ui.theme.ThemeMode
@@ -32,10 +33,13 @@ fun PreferencesScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Preferences") },
+                title = { Text(stringResource(R.string.preferences_title)) },
                 navigationIcon = {
                     IconButton(onClick = navigateToTasks) {
-                        Icon(painterResource(R.drawable.ic_back), "Go back")
+                        Icon(
+                            painterResource(R.drawable.ic_back),
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 }
             )
@@ -48,7 +52,7 @@ fun PreferencesScreen(
                 .verticalScroll(rememberScrollState())
         ) {
             Text(
-                text = "Theme",
+                text = stringResource(R.string.preferences_theme),
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(16.dp)
             )
@@ -69,7 +73,7 @@ fun PreferencesScreen(
                             onClick = { onThemeModeChange(mode) }
                         )
                 ) {
-                    Text(mode.label)
+                    Text(stringResource(mode.labelRes))
                 }
             }
         }

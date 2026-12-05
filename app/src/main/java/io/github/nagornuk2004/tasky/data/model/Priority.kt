@@ -1,13 +1,10 @@
 package io.github.nagornuk2004.tasky.data.model
 
-enum class Priority(val label: String) {
-    LOW("Low"),
-    MEDIUM("Medium"),
-    HIGH("High");
+import androidx.annotation.StringRes
+import io.github.nagornuk2004.tasky.R
 
-    companion object {
-        fun fromString(label: String): Priority {
-            return entries.first { it.label == label }
-        }
-    }
+enum class Priority(@StringRes val labelRes: Int) {
+    LOW(R.string.priority_low),
+    MEDIUM(R.string.priority_medium),
+    HIGH(R.string.priority_high)
 }

@@ -1,3 +1,45 @@
 <resources>
     <string name="app_name">Tasky</string>
+
+    <!-- Tasks screen -->
+    <string name="tasks_search_label">Search</string>
+    <string name="tasks_filter_priority">Priority</string>
+    <string name="tasks_filter_due">Due</string>
+    <string name="filter_none">None</string>
+    <string name="tasks_create">Create task</string>
+    <string name="tasks_marked_completed">Task marked as completed.</string>
+    <string name="action_undo">Undo</string>
+    <string name="tasks_empty_title">No tasks</string>
+    <string name="tasks_empty_hint">Press the + button to create a new task</string>
+
+    <!-- Task item -->
+    <string name="task_mark_done">Mark task as done</string>
+    <string name="task_due">Due: %1$s</string>
+
+    <!-- Form screen -->
+    <string name="form_title">Task Form</string>
+    <string name="form_name">Name</string>
+    <string name="form_tag">Tag</string>
+    <string name="form_description">Description</string>
+    <string name="form_priority">Priority</string>
+    <string name="form_due_date">Due Date</string>
+    <string name="form_confirm">Confirm</string>
+    <string name="form_save">Save item</string>
+    <string name="action_back">Go back</string>
+
+    <!-- Preferences -->
+    <string name="preferences_title">Preferences</string>
+    <string name="preferences_theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Priority labels -->
+    <string name="priority_low">Low</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_high">High</string>
+
+    <!-- Due labels -->
+    <string name="due_today">Today</string>
+    <string name="due_tomorrow">Tomorrow</string>
 </resources>
