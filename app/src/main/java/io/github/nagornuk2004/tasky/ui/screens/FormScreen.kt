@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.nagornuk2004.tasky.R
 import io.github.nagornuk2004.tasky.data.model.Priority
@@ -50,7 +51,7 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
     val descriptionState = rememberTextFieldState(selectedTask?.description.orEmpty())
     val tagState = rememberTextFieldState(selectedTask?.tag.orEmpty())
     val dueState = rememberDatePickerState(selectedTask?.due)
-    val priorityState = rememberTextFieldState(selectedTask?.priority?.label ?: "Medium")
+    var priority by remember { mutableStateOf(selectedTask?.priority ?: Priority.MEDIUM) }
     val dateFieldState = rememberTextFieldState(
         selectedTask?.due
             ?.format(DateTimeFormatter.ofPattern(DATE_PATTERN)) ?: ""
@@ -68,7 +69,7 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
                     )
                     showDatePicker = false
                 }) {
-                    Text("Confirm")
+                    Text(stringResource(R.string.form_confirm))
                 }
             }
         ) {
@@ -78,10 +79,13 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Task Form") },
+                title = { Text(stringResource(R.string.form_title)) },
                 navigationIcon = {
                     IconButton(onClick = navigateToTasks) {
-                        Icon(painterResource(R.drawable.ic_back), "Go Back")
+                        Icon(
+                            painterResource(R.drawable.ic_back),
+                            contentDescription = stringResource(R.string.action_back)
+                        )
                     }
                 },
                 actions = {
@@ -92,7 +96,7 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
                                 description = descriptionState.text.toString(),
                                 tag = tagState.text.toString(),
                                 due = dueState.getSelectedDate(),
-                                priority = Priority.fromString(priorityState.text.toString())
+                                priority = priority
                             )
                             if (selectedTask == null) tasksViewModel.createTask(task)
                             else tasksViewModel.updateTask(task.copy(id = selectedTask.id))
@@ -101,7 +105,7 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
                     }) {
                         Icon(
                             painterResource(R.drawable.ic_save),
-                            contentDescription = "Save Item"
+                            contentDescription = stringResource(R.string.form_save)
                         )
                     }
                 }
@@ -121,7 +125,7 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
                         modifier = Modifier
                             .padding(PAD, PAD)
                             .fillMaxWidth(),
-                        label = { Text("Name") },
+                        label = { Text(stringResource(R.string.form_name)) },
                         lineLimits = TextFieldLineLimits.SingleLine
                     )
                 }
@@ -129,7 +133,7 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
                     TextField(
                         state = tagState,
                         modifier = Modifier.padding(PAD, PAD),
-                        label = { Text("Tag") },
+                        label = { Text(stringResource(R.string.form_tag)) },
                         lineLimits = TextFieldLineLimits.SingleLine
                     )
                 }
@@ -139,7 +143,7 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
                 modifier = Modifier
                     .padding(PAD, PAD)
                     .fillMaxWidth(),
-                label = { Text("Description") }
+                label = { Text(stringResource(R.string.form_description)) }
             )
             Row(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -152,8 +156,9 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
                                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                                 .padding(PAD, PAD),
                             readOnly = true,
-                            state = priorityState,
-                            label = { Text("Priority") },
+                            value = stringResource(priority.labelRes),
+                            onValueChange = {},
+                            label = { Text(stringResource(R.string.form_priority)) },
                             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) }
                         )
                         ExposedDropdownMenu(
@@ -162,10 +167,10 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
                             Priority.entries.forEach { entry ->
                                 DropdownMenuItem(
                                     onClick = {
-                                        priorityState.setTextAndPlaceCursorAtEnd(entry.label)
+                                        priority = entry
                                         expanded = false
                                     },
-                                    text = { Text(entry.label) }
+                                    text = { Text(stringResource(entry.labelRes)) }
                                 )
                             }
                         }
@@ -177,7 +182,7 @@ fun FormScreen(tasksViewModel: TasksViewModel, selectedTask: Task?, navigateToTa
                             state = dateFieldState,
                             readOnly = true,
                             enabled = true,
-                            label = { Text("Due Date") },
+                            label = { Text(stringResource(R.string.form_due_date)) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(PAD)
