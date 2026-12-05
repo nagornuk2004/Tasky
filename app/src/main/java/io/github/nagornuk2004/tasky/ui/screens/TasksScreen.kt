@@ -2,7 +2,6 @@ package io.github.nagornuk2004.tasky.ui.screens
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -16,6 +15,7 @@ import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -44,7 +44,11 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TasksScreen(tasksViewModel: TasksViewModel, navigateToForm: (Task?) -> Unit) {
+fun TasksScreen(
+    tasksViewModel: TasksViewModel,
+    navigateToForm: (Task?) -> Unit,
+    navigateToPreferences: () -> Unit
+) {
     val searchFieldState = rememberTextFieldState("")
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -65,6 +69,14 @@ fun TasksScreen(tasksViewModel: TasksViewModel, navigateToForm: (Task?) -> Unit)
                                 .fillMaxWidth()
                                 .padding(end = 16.dp)
                         )
+                    },
+                    actions = {
+                        IconButton(onClick = navigateToPreferences) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_settings),
+                                contentDescription = "Preferences"
+                            )
+                        }
                     }
                 )
                 Row(
