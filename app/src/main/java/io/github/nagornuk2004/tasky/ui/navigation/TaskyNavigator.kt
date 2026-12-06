@@ -33,7 +33,9 @@ object Preferences
 fun TaskyNavigator(
     tasksViewModel: TasksViewModel,
     themeMode: ThemeMode,
-    onThemeModeChange: (ThemeMode) -> Unit
+    onThemeModeChange: (ThemeMode) -> Unit,
+    pushToCalendar: Boolean,
+    onPushToCalendarChange: () -> Unit
 ) {
     val navController = rememberNavController()
     var selectedTask by remember { mutableStateOf<Task?>(null) }
@@ -98,6 +100,8 @@ fun TaskyNavigator(
             PreferencesScreen(
                 themeMode = themeMode,
                 onThemeModeChange = onThemeModeChange,
+                pushToCalendar = pushToCalendar,
+                onPushToCalendarChange = onPushToCalendarChange,
                 navigateToTasks = { navController.popBackStack() }
             )
         }

@@ -14,39 +14,44 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.nagornuk2004.tasky.data.TaskRepository
 import io.github.nagornuk2004.tasky.data.calendar.CalendarManager
+import io.github.nagornuk2004.tasky.data.SettingsRepository
 import io.github.nagornuk2004.tasky.ui.navigation.TaskyNavigator
 import io.github.nagornuk2004.tasky.ui.screens.TasksViewModel
 import io.github.nagornuk2004.tasky.ui.theme.TaskyTheme
 import io.github.nagornuk2004.tasky.ui.theme.ThemeMode
-import io.github.nagornuk2004.tasky.ui.theme.ThemePreferences
 import java.io.File
 
 class MainActivity : ComponentActivity() {
 
     private val calendarManager by lazy { CalendarManager(applicationContext) }
+    private val settings by lazy { SettingsRepository(applicationContext) }
 
     private val tasksViewModel: TasksViewModel by viewModels {
         viewModelFactory {
             initializer {
-                TasksViewModel(TaskRepository(File(filesDir, "tasks.json")), calendarManager)
+                TasksViewModel(TaskRepository(File(filesDir, "tasks.json")), calendarManager, settings)
             }
         }
     }
-
-    private val themePreferences by lazy { ThemePreferences(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            var themeMode by remember { mutableStateOf(themePreferences.load()) }
+            var themeMode by remember { mutableStateOf(settings.themeMode) }
+            var pushToCalendar by remember { mutableStateOf(settings.pushToCalendar) }
             TaskyTheme(themeMode = themeMode) {
                 TaskyApp(
                     tasksViewModel = tasksViewModel,
                     themeMode = themeMode,
                     onThemeModeChange = {
                         themeMode = it
-                        themePreferences.save(it)
+                        settings.themeMode = it
+                    },
+                    pushToCalendar = pushToCalendar,
+                    onPushToCalendarChange = {
+                        pushToCalendar = !pushToCalendar
+                        settings.pushToCalendar = pushToCalendar
                     }
                 )
             }
@@ -58,7 +63,9 @@ class MainActivity : ComponentActivity() {
 fun TaskyApp(
     tasksViewModel: TasksViewModel,
     themeMode: ThemeMode,
-    onThemeModeChange: (ThemeMode) -> Unit
+    onThemeModeChange: (ThemeMode) -> Unit,
+    pushToCalendar: Boolean,
+    onPushToCalendarChange: () -> Unit
 ) {
-    TaskyNavigator(tasksViewModel, themeMode, onThemeModeChange)
+    TaskyNavigator(tasksViewModel, themeMode, onThemeModeChange, pushToCalendar, onPushToCalendarChange)
 }

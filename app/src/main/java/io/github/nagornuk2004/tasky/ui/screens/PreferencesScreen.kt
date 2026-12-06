@@ -15,6 +15,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -28,6 +29,8 @@ import io.github.nagornuk2004.tasky.ui.theme.ThemeMode
 fun PreferencesScreen(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    pushToCalendar: Boolean,
+    onPushToCalendarChange: () -> Unit,
     navigateToTasks: () -> Unit
 ) {
     Scaffold(
@@ -74,6 +77,31 @@ fun PreferencesScreen(
                         )
                 ) {
                     Text(stringResource(mode.labelRes))
+                }
+            }
+
+            Text(
+                text = stringResource(R.string.preferences_export),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(16.dp)
+            )
+            HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+            Column {
+                ListItem(
+                    trailingContent = {
+                        Switch(
+                            checked = pushToCalendar,
+                            onCheckedChange = null
+                        )
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .selectable(
+                            selected = pushToCalendar,
+                            onClick = onPushToCalendarChange
+                        )
+                ) {
+                    Text(stringResource(R.string.preferences_push_to_calendar))
                 }
             }
         }

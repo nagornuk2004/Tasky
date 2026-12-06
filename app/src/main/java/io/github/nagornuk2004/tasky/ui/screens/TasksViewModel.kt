@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.nagornuk2004.tasky.data.SettingsRepository
 import io.github.nagornuk2004.tasky.data.TaskRepository
 import io.github.nagornuk2004.tasky.data.calendar.CalendarManager
 import io.github.nagornuk2004.tasky.data.model.Task
@@ -18,7 +19,8 @@ import java.util.UUID
 
 class TasksViewModel(
     private val repo: TaskRepository,
-    private val calendarManager: CalendarManager
+    private val calendarManager: CalendarManager,
+    private val settings: SettingsRepository
 ) : ViewModel() {
     var tasks by mutableStateOf(emptyList<Task>())
         private set
@@ -32,7 +34,7 @@ class TasksViewModel(
     }
 
     fun createTask(task: Task) {
-        if (task.due != null) pushToCalendar(task)
+        if (settings.pushToCalendar && task.due != null) pushToCalendar(task)
         tasks = tasks + task
         persist()
     }
@@ -58,7 +60,7 @@ class TasksViewModel(
     }
 
     fun updateTask(task: Task) {
-        if (task.due != null) pushToCalendar(task)
+        if (settings.pushToCalendar && task.due != null) pushToCalendar(task)
         tasks = tasks.map { if (it.id == task.id) task else it }
         persist()
     }

@@ -33,6 +33,8 @@
     <string name="theme_system">System default</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="preferences_export">Export</string>
+    <string name="preferences_push_to_calendar">Push due tasks to calendar</string>
 
     <!-- Priority labels -->
     <string name="priority_low">Low</string>
