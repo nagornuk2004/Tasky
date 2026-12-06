@@ -1,5 +1,9 @@
 package io.github.nagornuk2004.tasky.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +23,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -33,6 +38,19 @@ fun PreferencesScreen(
     onPushToCalendarChange: () -> Unit,
     navigateToTasks: () -> Unit
 ) {
+    val context = LocalContext.current
+
+    val calendarPermissions = arrayOf(
+        Manifest.permission.READ_CALENDAR,
+        Manifest.permission.WRITE_CALENDAR
+    )
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+        if (results.values.all { it }) onPushToCalendarChange()
+    }
+
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -98,7 +116,17 @@ fun PreferencesScreen(
                         .fillMaxWidth()
                         .selectable(
                             selected = pushToCalendar,
-                            onClick = onPushToCalendarChange
+                            onClick = {
+                                val granted = calendarPermissions.all {
+                                    context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED
+                                }
+                                if (pushToCalendar || granted) {
+                                    // Toggle if turning off or have permission
+                                    onPushToCalendarChange()
+                                } else {
+                                    permissionLauncher.launch(calendarPermissions)
+                                }
+                            }
                         )
                 ) {
                     Text(stringResource(R.string.preferences_push_to_calendar))
