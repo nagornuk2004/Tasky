@@ -6,6 +6,8 @@
     <a href="https://www.flaticon.com/free-icons/planning"
     title="planning icons">Planning icons created by Magnific - Flaticon</a>
     -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
